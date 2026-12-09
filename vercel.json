@@ -7,10 +7,10 @@
   "trailingSlash": false,
   "functions": {
     "api/contact.js": {
-      "maxDuration": 15
+      "maxDuration": 10
     },
     "api/live-chat.js": {
-      "maxDuration": 15
+      "maxDuration": 10
     }
   },
   "redirects": [
