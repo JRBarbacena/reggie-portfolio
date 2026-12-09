@@ -14,9 +14,9 @@ for (const [path, name] of [["/travel", "Travel"], ["/life", "Life"]]) {
 test("navigation changes routes without a page transition", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "The navigation check runs once in the desktop project.");
   await page.goto("/tech");
-  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Travel" }).click();
-  await expect(page).toHaveURL(/\/travel$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Travel is under construction." })).toBeVisible();
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Projects" }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Selected projects" })).toBeVisible();
   await expect(page.locator(".page-transition-layer")).toHaveCount(0);
   await expect(page.locator("html.is-page-leaving")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();

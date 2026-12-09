@@ -7,8 +7,8 @@ import ClickSpark from "./ClickSpark.jsx";
 import SmoothScroll from "./SmoothScroll.jsx";
 import ChatbotWidget from "./ChatbotWidget.jsx";
 
-const routeBodyClasses = ["home", "story-page", "tech-page", "travel-page", "life-page", "error-page"];
-const applicationRoutes = new Set(["/", "/tech", "/travel", "/life", "/admin", "/privacy"]);
+const routeBodyClasses = ["home", "story-page", "tech-page", "projects-page", "travel-page", "life-page", "error-page"];
+const applicationRoutes = new Set(["/", "/tech", "/projects", "/travel", "/life", "/admin", "/privacy"]);
 export default function AppShell({ children }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -23,6 +23,7 @@ export default function AppShell({ children }) {
     document.body.classList.remove(...routeBodyClasses, "page-scroll-started");
     if (isHome) document.body.classList.add("home");
     else if (pathname === "/tech") document.body.classList.add("story-page", "tech-page");
+    else if (pathname === "/projects") document.body.classList.add("story-page", "projects-page");
     else if (pathname === "/travel") document.body.classList.add("story-page", "travel-page");
     else if (pathname === "/life") document.body.classList.add("story-page", "life-page");
     else if (!applicationRoutes.has(pathname)) document.body.classList.add("error-page");
@@ -72,7 +73,9 @@ export default function AppShell({ children }) {
     if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
     event.preventDefault();
     const nextLocation = `${destination.pathname}${destination.search}${destination.hash}`;
-    pendingNavigationFocusRef.current = Boolean(link.closest(".site-nav"));
+    pendingNavigationFocusRef.current = Boolean(
+      link.closest(".site-nav") || link.hasAttribute("data-center-before-navigation"),
+    );
     navigate(nextLocation);
   };
 

@@ -1,4 +1,5 @@
 import { flattenedTechStack, PORTFOLIO_KNOWLEDGE as KNOWLEDGE } from "./portfolio-knowledge.js";
+import { projectNames } from "./projects-data.js";
 
 const DIRECT_CHAT_HINT = "If you want a personal answer, say “talk to Reggie.”";
 const FALLBACK = `I’m sorry, I didn’t understand that yet. Try asking about Reggie’s background, pages, tech stack, certificates, albums, travel, interests, or how this portfolio works. ${DIRECT_CHAT_HINT}`;
@@ -27,13 +28,13 @@ const FAQ_RULES = [
   {
     intent: "capabilities",
     terms: ["what can you do", "help me", "your purpose", "how can you help", "what do you know"],
-    answer: `I can explain Reggie’s background, available pages, tech stack, certificates, interests, portfolio interactions, and private contact options. Travel and Life are temporarily under construction. I use reviewed local facts instead of a paid AI service. ${DIRECT_CHAT_HINT}`,
+    answer: `I can explain Reggie’s background, available pages, selected projects, tech stack, certificates, interests, portfolio interactions, and private contact options. Travel and Life are temporarily under construction. I use reviewed local facts instead of a paid AI service. ${DIRECT_CHAT_HINT}`,
   },
   {
     intent: "overview",
     priority: 8,
     terms: ["tell me everything", "portfolio overview", "summarize the portfolio", "whole website", "whole portfolio", "what is this portfolio"],
-    answer: `${KNOWLEDGE.owner.fullName} is a ${KNOWLEDGE.owner.role} at ${KNOWLEDGE.owner.school}. Home introduces his personality and interests; Tech covers his education, tools, certificates, and developer-community albums. Travel and Life are temporarily under construction. The site is a responsive React PWA backed by Supabase and Vercel. ${DIRECT_CHAT_HINT}`,
+    answer: `${KNOWLEDGE.owner.fullName} is a ${KNOWLEDGE.owner.role} at ${KNOWLEDGE.owner.school}. Home introduces his personality and interests; Tech covers his education, tools, certificates, and developer-community albums. Projects introduces his prototypes and group thesis work. Travel and Life are temporarily under construction. The site is a responsive React PWA backed by Supabase and Vercel. ${DIRECT_CHAT_HINT}`,
   },
   {
     intent: "full-name",
@@ -50,7 +51,7 @@ const FAQ_RULES = [
   {
     intent: "navigation",
     terms: ["where should i start", "where do i start", "best place to start", "navigate", "navigation", "pages", "sections"],
-    answer: `The portfolio has Home, Tech, Travel, and Life. Start with Tech for Reggie’s developer journey. Travel and Life currently show temporary construction screens. The logo and top navigation return you to Home. ${DIRECT_CHAT_HINT}`,
+    answer: `The main navigation includes Home, Tech, Projects, and Life. Visit Projects for selected prototypes and thesis work, or Tech for Reggie’s developer journey. Life and the older /travel page currently show temporary construction screens. The logo and top navigation return you to Home. ${DIRECT_CHAT_HINT}`,
   },
   {
     intent: "about",
@@ -65,7 +66,7 @@ const FAQ_RULES = [
   {
     intent: "home",
     terms: ["home page", "homepage", "little space", "hello there", "carousel", "where should we go next"],
-    answer: `Home welcomes visitors to Reggie’s “little space on the internet.” Its interactive hero combines the Zenith launcher, a Ballpit background, personal photo windows, interest icons, and a carousel leading to Tech, Travel, and Life. ${DIRECT_CHAT_HINT}`,
+    answer: `Home welcomes visitors to Reggie’s “little space on the internet.” Its interactive hero combines the Zenith launcher, a Ballpit background, personal photo windows, interest icons, and a carousel leading to ${KNOWLEDGE.home.destinations.join(", ")}. ${DIRECT_CHAT_HINT}`,
   },
   {
     intent: "home-interests",
@@ -77,7 +78,7 @@ const FAQ_RULES = [
     intent: "carousel",
     priority: 8,
     terms: ["destination carousel", "home carousel", "lane carousel", "carousel cards", "side card", "where should we go next"],
-    answer: `The Home destination carousel links to ${KNOWLEDGE.home.destinations.join(", ")}. A side card must first move into the center; selecting the centered card again opens its page. Only the centered card shows its description. ${DIRECT_CHAT_HINT}`,
+    answer: `The Home destination carousel links to ${KNOWLEDGE.home.destinations.join(", ")}. On wider screens, selecting a side card centers it before a second selection opens the page. On phones, the destination rail opens a card with one tap. ${DIRECT_CHAT_HINT}`,
   },
   {
     intent: "preloader",
@@ -100,9 +101,15 @@ const FAQ_RULES = [
     answer: `The Tech page is organized into a terminal hero, experience and education, the moving “Tools I build with” stack, a certificate shelf, Tech albums, a closing callout, and the footer. ${DIRECT_CHAT_HINT}`,
   },
   {
+    intent: "projects",
+    priority: 8,
+    terms: ["projects", "projects page", "selected projects", "show me projects", ...projectNames, "snips and pics", "kakuho wallet"],
+    answer: `The Projects page (/projects) introduces ${projectNames.join(", ")}. Hybrid Transparency is a thesis project by 4 Ninja Coders, with Reggie’s related solo project, Kakuho Wallet. ${DIRECT_CHAT_HINT}`,
+  },
+  {
     intent: "work",
     terms: ["what kind of work", "what does he build", "reggie work", "work", "experience", "project", "developer"],
-    answer: `The Tech page presents Reggie’s development journey across software foundations, frontend development, UI/UX, system design, education, tools, certificates, and technology-community experiences. ${DIRECT_CHAT_HINT}`,
+    answer: `The Tech page presents Reggie’s development journey across software foundations, frontend development, UI/UX, system design, education, tools, certificates, and technology-community experiences. The Projects page shows selected prototypes and thesis work. ${DIRECT_CHAT_HINT}`,
   },
   {
     intent: "experience-detail",
@@ -117,8 +124,8 @@ const FAQ_RULES = [
   },
   {
     intent: "terminal",
-    terms: ["terminal", "whoami", "get content destination", "portfolio terminal"],
-    answer: `Tech’s terminal runs “whoami” and returns “Software Engineer | Philanthropist | System Design & AI.” Travel’s terminal is temporarily unavailable while its page is under construction. ${DIRECT_CHAT_HINT}`,
+    terms: ["terminal", "whoami", "ls projects", "get content destination", "portfolio terminal"],
+    answer: `Tech’s scripted terminal displays “whoami” and “Software Engineer | Philanthropist | System Design & AI.” The Projects terminal displays “ls projects” and the selected project names. Travel’s terminal is temporarily unavailable while its page is under construction. ${DIRECT_CHAT_HINT}`,
   },
   {
     intent: "stack",

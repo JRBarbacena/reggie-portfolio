@@ -7,7 +7,7 @@ export default function PrivacyPage() {
         <p>Normal portfolio browsing does not require an account. Zenith&apos;s portfolio answers run in your browser and are not sent to an AI provider.</p>
 
         <h2>Contact messages</h2>
-        <p>If you use the contact form, the private inbox stores your name, email address, topic, message, consent time, and up to six recent Zenith question-and-answer messages for reply context. Only the allow-listed portfolio administrator can read them.</p>
+        <p>If you use the contact form, the private inbox stores your name, email address, topic, message, and consent time. Messages sent through Zenith can also include up to six recent Zenith question-and-answer messages for reply context. Only the allow-listed portfolio administrator can read them.</p>
         <p>Inquiries marked replied or archived are automatically deleted 180 days after their last update. You may request earlier deletion through the direct email link on this site.</p>
 
         <h2>Temporary live chat</h2>

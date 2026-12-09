@@ -1,0 +1,109 @@
+body.home .home-contact-invitation {
+  align-items: flex-start;
+  justify-content: center;
+  row-gap: var(--space-2);
+  text-align: left;
+}
+
+body.home .contact-panel__main.home-contact-invitation > h3,
+body.home .contact-panel__main.home-contact-invitation > p:not(.contact-panel__eyebrow),
+body.home .home-contact-invitation > .contact-panel__actions {
+  margin: 0;
+}
+
+body.home .contact-panel__main.home-contact-invitation > h3 {
+  max-width: 29ch;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+}
+
+body.home .home-contact-invitation .btn {
+  min-height: 44px;
+}
+
+@media (max-width: 768px) {
+  /* Keep invitation text clear of the existing floating controls. */
+  body.home .home-contact-invitation.contact-panel__main {
+    padding-inline-end: max(3.65rem, calc(env(safe-area-inset-right) + 3rem));
+  }
+}
+
+html:has(.home-contact-dialog[open]),
+html:has(.home-contact-dialog[open]) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.home-contact-dialog {
+  position: fixed;
+  inset: calc(var(--contact-viewport-top, 0px) + var(--contact-viewport-height, 100dvh) / 2) 0 auto;
+  transform: translateY(-50%);
+  width: min(30rem, calc(100% - 1.5rem - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height: min(42rem, calc(var(--contact-viewport-height, 100dvh) - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-base);
+  box-shadow: var(--neu-hover);
+  color: var(--text-primary);
+}
+
+.home-contact-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.home-contact-dialog::backdrop {
+  background: rgb(37 44 56 / 38%);
+}
+
+.home-contact-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem clamp(0.85rem, 4vw, 1.35rem);
+  border-bottom: 1px solid #e2e5eb;
+  background: var(--surface-tint);
+}
+
+.home-contact-dialog__header h2 {
+  margin: 0;
+  color: var(--text-large);
+  font-family: var(--font-family-display);
+  font-size: clamp(1.2rem, 5vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.home-contact-dialog__close {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e2e5eb;
+  border-radius: 50%;
+  background: var(--bg-base);
+  box-shadow: var(--neu-resting);
+  color: var(--accent-primary);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.home-contact-dialog__close:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.home-contact-dialog__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 0.75rem;
+  padding: 0.9rem clamp(0.85rem, 4vw, 1.35rem) 1.15rem;
+}

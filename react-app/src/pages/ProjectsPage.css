@@ -1,0 +1,164 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  max-width: var(--portfolio-content-width);
+  margin: 0 auto var(--portfolio-section-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-card__visual {
+  position: relative;
+  margin: 0;
+  background: var(--surface-tint);
+}
+
+.project-card__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.45;
+  object-fit: cover;
+}
+
+.projects-grid > :nth-child(-n + 2) .project-card__visual img {
+  aspect-ratio: 16 / 9;
+}
+
+.project-card__visual figcaption {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.55rem;
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.45rem;
+  background: #fff;
+  color: #49444a;
+  font-size: 0.75rem;
+}
+
+.project-card__body {
+  display: grid;
+  gap: 0.65rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+
+.project-card__body h2 {
+  margin: 0;
+  color: var(--text-large);
+  font-family: var(--font-family-display);
+  font-size: clamp(1.28rem, 2.2vw, 1.65rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.projects-grid > :nth-child(-n + 2) .project-card h2 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+}
+
+.project-card__body p,
+.project-card__details,
+.project-card__details dd {
+  margin: 0;
+}
+
+.project-card__type,
+.project-card__note,
+.project-card__details {
+  color: var(--text-muted);
+  font-size: 0.91rem;
+}
+
+.project-card__status {
+  justify-self: start;
+  border-inline-start: 2px solid var(--accent-primary);
+  padding-inline-start: 0.55rem;
+  color: var(--text-large);
+  font-size: 0.85rem;
+  font-weight: var(--weight-bold);
+}
+
+.project-card__details {
+  display: grid;
+  gap: 0.55rem;
+  padding-block-start: 0.55rem;
+}
+
+.project-card__details dt {
+  color: var(--text-large);
+  font-weight: var(--weight-bold);
+}
+
+.project-card__details dd + dd {
+  margin-top: 0.3rem;
+}
+
+.project-card__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card__sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--text-large);
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-underline-offset: 0.2em;
+}
+
+.project-card__sources a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 700px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Keep the closed controls below the project cards on narrow screens. */
+  body.projects-page .site-footer .social-dock {
+    position: static;
+    animation: none;
+  }
+
+  body.projects-page .social-dock ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  body.projects-page .chatbot-widget {
+    position: relative;
+    inset: auto;
+    margin: 0 auto max(var(--space-3), env(safe-area-inset-bottom));
+  }
+
+  /* The open dialog still belongs to the viewport, not the footer. */
+  body.projects-page .chatbot-widget .chatbot-panel {
+    position: fixed;
+    right: max(var(--space-2), env(safe-area-inset-right));
+    bottom: calc(max(var(--space-2), env(safe-area-inset-bottom)) + 3.75rem);
+  }
+}

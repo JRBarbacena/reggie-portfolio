@@ -210,7 +210,9 @@ export default function HomeLaneCarousel({ lanes }) {
         }}
       >
         <figure className="home-lane-card__media">
-          <img src={responsivePhotoPath(lane.image, 640)} srcSet={responsivePhotoSrcSet(lane.image)} sizes="(max-width: 640px) calc(100vw - 6rem), 17rem" alt={lane.alt} {...responsivePhotoDimensions(lane.image)} loading="lazy" decoding="async" />
+          {lane.illustration
+            ? <img src={lane.illustration} alt="" width="640" height="360" loading="lazy" decoding="async" />
+            : <img src={responsivePhotoPath(lane.image, 640)} srcSet={responsivePhotoSrcSet(lane.image)} sizes="(max-width: 640px) calc(100vw - 6rem), 17rem" alt={lane.alt} {...responsivePhotoDimensions(lane.image)} loading="lazy" decoding="async" />}
           <figcaption>View {lane.title}</figcaption>
         </figure>
         <div className="home-lane-card__copy"><strong>{lane.title}</strong><p>{lane.description}</p><span>Explore {lane.title} <span aria-hidden="true">→</span></span></div>

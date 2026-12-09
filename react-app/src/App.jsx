@@ -6,6 +6,7 @@ import "./runtime-session.js";
 
 const HomePage = lazy(() => import("./pages/HomePage.jsx"));
 const TechPage = lazy(() => import("./pages/TechPage.jsx"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage.jsx"));
 const TravelPage = lazy(() => import("./pages/TravelPage.jsx"));
 const LifePage = lazy(() => import("./pages/LifePage.jsx"));
 const AdminPage = lazy(() => import("./pages/AdminPage.jsx"));
@@ -20,6 +21,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/tech" element={<TechPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/travel" element={<TravelPage />} />
             <Route path="/life" element={<LifePage />} />
             <Route path="/admin" element={<AdminPage />} />

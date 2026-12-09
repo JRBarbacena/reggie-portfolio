@@ -67,6 +67,7 @@ integrity hashes are in `package-lock.json`.
 |---|---|
 | `/` | Home |
 | `/tech` | Technology story, credentials, tools, and albums |
+| `/projects` | Selected prototypes and thesis work with a scripted terminal introduction |
 | `/travel` | Temporary construction screen; journal implementation retained in source |
 | `/life` | Temporary construction screen; interests and album implementation retained in source |
 | `/admin` | Authenticated content, inbox, and chat dashboard |
@@ -85,10 +86,13 @@ Home renders its header inside the hero. Zenith is omitted on `/admin`.
 
 Home contains a desktop-only entry curtain, an Anime.js text scramble, a
 Three.js Ballpit configured for 57 spheres, a photo-and-interest collage, and a
-GSAP destination carousel for Tech, Travel, and Life. The entry sequence is
+GSAP destination carousel for Tech, Projects, and Life. The entry sequence is
 skipped on coarse/small viewports, reduced motion, Save-Data, and internal
 navigation. Ballpit initialization is gated by WebGL support and pauses outside
-the viewport or while the document is hidden.
+the viewport or while the document is hidden. The left side of Home’s contact
+card under “Let’s talk” sends a general inquiry through the same contact
+endpoint as Zenith, without chat history. Plain Vite serves the interface but
+does not run the server function.
 
 ### Tech
 
@@ -98,6 +102,13 @@ albums, database-published Tech albums, and a closing statement. `DriftWall`
 renders five vertically moving columns of technology marks, applies pointer
 parallax, pauses its animation when not visible, and has a reduced-motion
 layout. Album galleries lazy-load the GSAP masonry component.
+
+### Projects
+
+Projects reuses the Tech introduction and presents four entries from the
+reviewed local project catalog. It uses local concept illustrations and public
+source links where applicable. Tech, Projects, and Life are linked from Home.
+Travel remains accessible at its existing URL.
 
 ### Travel
 

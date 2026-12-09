@@ -44,7 +44,7 @@ const chips = [
 
 const lanes = [
   { path: "/tech", title: "Tech", image: "KiroVerse.JPG", alt: "Reggie and his peers at an AWS event", description: "Software engineering, UI/UX, and the communities helping me build better work." },
-  { path: "/travel", title: "Travel", image: "Hundred_Island.JPG", alt: "Reggie at Hundred Islands", description: "Memorable Philippine escapes, travel journals, and the journeys still ahead." },
+  { path: "/projects", title: "Projects", illustration: "/images/projects/flickseats.svg", description: "Web, native macOS, and hardware-focused prototypes, alongside our blockchain thesis work." },
   { path: "/life", title: "Life", image: "Patawow_VB.JPG", alt: "Reggie and his volleyball team", description: "Sport, coffee runs, rides, and the moments that keep life moving off the clock." },
 ];
 
@@ -122,7 +122,7 @@ export default function HomePage() {
       </div>
     </section>
     <section ref={lanesRef} className="home-section home-section--lanes content-column" aria-labelledby="explore-title" data-viewport-section>
-      <div className="section-head section-head--center" data-reveal><h2 id="explore-title">Where should we go next?</h2><p>Explore the code I build, the places I wander, and the moments that shape life in between.</p></div>
+      <div className="section-head section-head--center" data-reveal><h2 id="explore-title">Where should we go next?</h2><p>Explore my developer journey, selected projects, and life beyond the screen.</p></div>
       {lanesReady ? <Suspense fallback={<div className="viewport-placeholder viewport-placeholder--carousel" aria-hidden="true" />}><HomeLaneCarousel lanes={lanes} /></Suspense> : <div className="viewport-placeholder viewport-placeholder--carousel" aria-hidden="true" />}
     </section>
   </main>{entryVisible && <HomeEntryPreloader ready={heroPrepared} onPrepare={beginHeroWarmup} onReveal={revealHero} onComplete={finishEntry} />}</>;

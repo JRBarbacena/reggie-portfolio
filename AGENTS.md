@@ -54,10 +54,12 @@ server.
 
 - `/` → `react-app/src/pages/HomePage.jsx`: branded introduction, desktop
   entry curtain, Three.js Ballpit, personal photo/interest collage, and the
-  Tech/Travel/Life destination carousel.
+  Tech/Projects/Life destination carousel.
 - `/tech` → `TechPage.jsx`: terminal introduction, experience/education,
   lazy `TechStackWall`/`DriftWall`, certificates, two built-in event albums,
   and published Supabase albums.
+- `/projects` → `ProjectsPage.jsx`: selected prototypes and thesis work,
+  with the shared terminal introduction and curated public source links.
 - `/travel` → `TravelPage.jsx`: published Travel journals grouped by
   `travel_scope` into International and Local collections, with journal dialogs.
 - `/life` → `LifePage.jsx`: sport, rides, coffee, home-base content, static

@@ -23,7 +23,7 @@ export const PORTFOLIO_KNOWLEDGE = Object.freeze({
   home: {
     greeting: "Hello there! I am John Reggie Barbacena",
     heading: "Welcome to my little space on the internet",
-    destinations: ["Tech", "Travel", "Life"],
+    destinations: ["Tech", "Projects", "Life"],
     interestDetails: {
       Laptop: "Acer Nitro 5 | MacBook M5",
       Coffee: "White Chocolate Mocha",

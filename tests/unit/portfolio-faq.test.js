@@ -42,6 +42,13 @@ describe("Zenith FAQ", () => {
     expect(answerPortfolioFaq("Is live chat private?")).toContain("one hour");
   });
 
+  it("describes Projects and the current navigation without dropping legacy Travel", () => {
+    expect(getPortfolioFaqResponse("Where are the projects?").intent).toBe("projects");
+    expect(answerPortfolioFaq("What projects are available?")).toContain("FlickSeats, Islet, Snips&Pics, Hybrid Transparency");
+    expect(answerPortfolioFaq("Which pages are in the navigation?")).toContain("Home, Tech, Projects, and Life");
+    expect(answerPortfolioFaq("Can I see travel journals?")).toContain("temporarily under construction");
+  });
+
   it("answers detailed public facts without inventing them", () => {
     expect(answerPortfolioFaq("What is Reggie's full name?")).toContain("John Reggie M. Barbacena");
     expect(answerPortfolioFaq("Who issued the certificates?")).toContain("Certiport");

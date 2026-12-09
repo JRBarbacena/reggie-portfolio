@@ -1,7 +1,8 @@
 # Reggie — Portfolio
 
-A React/Vite developer portfolio with four public stories—Home, Tech, Travel,
-and Life—and a private Supabase-backed content dashboard. The interface combines
+A React/Vite developer portfolio with Home, Tech, Projects, and Life in the main
+navigation, a preserved Travel route, and a private Supabase-backed dashboard.
+The interface combines
 bright-white glassmorphism and neumorphism with a restrained red identity accent.
 
 ## Product routes
@@ -10,7 +11,8 @@ bright-white glassmorphism and neumorphism with a restrained red identity accent
 |---|---|
 | `/` | Home introduction and content lanes |
 | `/tech` | Engineering, tools, certificates, and published Tech albums |
-| `/travel` | International and Local travel journals |
+| `/projects` | Selected prototypes and thesis work |
+| `/travel` | Temporary notice; international and local journal implementation retained |
 | `/life` | Sport, coffee, rides, and published Life albums |
 | `/admin` | Authenticated content dashboard |
 | `/privacy` | Visitor-data, retention, and service disclosures |

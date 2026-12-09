@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const pageFiles = ["HomePage.jsx", "TechPage.jsx", "TravelPage.jsx", "LifePage.jsx"];
+const pageFiles = ["HomePage.jsx", "TechPage.jsx", "ProjectsPage.jsx", "TravelPage.jsx", "LifePage.jsx"];
 const pageDirectory = resolve(process.cwd(), "react-app", "src", "pages");
 
 describe("public portfolio performance coverage", () => {
@@ -16,7 +16,7 @@ describe("public portfolio performance coverage", () => {
   it("keeps route-level code splitting enabled for every public page", async () => {
     const source = await readFile(resolve(process.cwd(), "react-app", "src", "App.jsx"), "utf8");
 
-    for (const name of ["HomePage", "TechPage", "TravelPage", "LifePage"]) {
+    for (const name of ["HomePage", "TechPage", "ProjectsPage", "TravelPage", "LifePage"]) {
       expect(source).toContain(`const ${name} = lazy(() => import(`);
     }
   });

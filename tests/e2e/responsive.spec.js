@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const routes = ["/", "/tech", "/travel", "/life", "/privacy", "/admin", "/missing-page"];
+const routes = ["/", "/tech", "/projects", "/travel", "/life", "/privacy", "/admin", "/missing-page"];
 
 async function visibleViewportOffenders(page) {
   return page.evaluate(() => [...document.body.querySelectorAll("*")].flatMap((element) => {
@@ -100,7 +100,7 @@ test("phone landscape keeps primary content and controls in view", async ({ page
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const viewport of [{ width: 667, height: 375 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
-    for (const route of ["/", "/tech", "/travel", "/life"]) await expectResponsiveAtCurrentViewport(page, route);
+    for (const route of ["/", "/tech", "/projects", "/travel", "/life"]) await expectResponsiveAtCurrentViewport(page, route);
   }
 });
 
@@ -177,7 +177,7 @@ test("compact tablet keeps the primary navigation inline", async ({ page }, test
   await page.setViewportSize({ width: 744, height: 1133 });
   await page.goto("/tech", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".site-nav__mobile-toggle")).toBeHidden();
-  await expect(page.getByRole("link", { name: "Travel" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Projects" })).toBeVisible();
 });
 
 test("Zenith stays inside compact touch viewports with touch-sized actions", async ({ page }, testInfo) => {

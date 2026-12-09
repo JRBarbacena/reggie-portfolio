@@ -352,41 +352,41 @@ body { margin: 0; }
   font-size: clamp(1.35rem, 3vw, 2rem);
 }
 
-/* Compact rhythm shared by Home, Tech, and Travel. */
+/* Compact rhythm for Tech, Projects, and Travel. */
 .tech-page {
   --tech-section-gap: clamp(2.5rem, 5vw, 4rem);
 }
 
-:is(.tech-page, .travel-page) {
+:is(.tech-page, .projects-page, .travel-page) {
   --portfolio-section-gap: clamp(2rem, 4vw, 3rem);
   --portfolio-content-width: 72rem;
 }
 
-:is(.tech-page, .travel-page) main > section {
+:is(.tech-page, .projects-page, .travel-page) main > section {
   width: 100%;
   max-width: var(--portfolio-content-width);
   margin-block: var(--portfolio-section-gap);
   margin-inline: auto;
 }
 
-.tech-page .tech-hero,
+:is(.tech-page, .projects-page) .tech-hero,
 .travel-page .tech-hero {
   gap: var(--space-1);
 }
 
-.tech-page .tech-hero h1,
+:is(.tech-page, .projects-page) .tech-hero h1,
 .travel-page .tech-hero h1 {
   color: var(--text-large);
   font-size: clamp(2.1rem, 4vw, 3.4rem);
   line-height: 1.08;
 }
 
-.tech-page .tech-hero > [data-reveal]:not(.terminal) {
+:is(.tech-page, .projects-page) .tech-hero > [data-reveal]:not(.terminal) {
   width: min(100%, 46rem);
   text-align: center;
 }
 
-.tech-page .tech-hero__subhead,
+:is(.tech-page, .projects-page) .tech-hero__subhead,
 .travel-page .tech-hero__subhead {
   max-width: 46rem;
   margin-top: var(--space-1);
@@ -394,7 +394,7 @@ body { margin: 0; }
   line-height: 1.55;
 }
 
-.tech-page .terminal,
+:is(.tech-page, .projects-page) .terminal,
 .travel-page .terminal {
   width: 80%;
   max-width: none;
@@ -404,13 +404,13 @@ body { margin: 0; }
 }
 
 @media (max-width: 700px) {
-  .tech-page .terminal,
+  :is(.tech-page, .projects-page) .terminal,
   .travel-page .terminal {
     width: 100%;
   }
 }
 
-.tech-page .terminal__bar,
+:is(.tech-page, .projects-page) .terminal__bar,
 .travel-page .terminal__bar {
   display: flex;
   align-items: center;
@@ -436,7 +436,7 @@ body { margin: 0; }
 .terminal__controls i:nth-child(2) { background: #febc2e; }
 .terminal__controls i:nth-child(3) { background: #28c840; }
 
-.tech-page .terminal__body,
+:is(.tech-page, .projects-page) .terminal__body,
 .travel-page .terminal__body {
   min-height: 6rem;
   padding: 0.85rem 1rem;
@@ -445,14 +445,14 @@ body { margin: 0; }
   text-align: left;
 }
 
-.tech-page .terminal__body p,
+:is(.tech-page, .projects-page) .terminal__body p,
 .travel-page .terminal__body p {
   width: 100%;
   margin-inline: 0;
   text-align: left;
 }
 
-.tech-page .terminal__output,
+:is(.tech-page, .projects-page) .terminal__output,
 .travel-page .terminal__output {
   margin-top: 0.3rem;
 }
