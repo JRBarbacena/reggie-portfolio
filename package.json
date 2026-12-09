@@ -44,7 +44,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router-dom": "^7.18.7",
-    "simple-icons": "^16.34.0",
+    "simple-icons": "^16.40.0",
     "three": "0.185.1"
   },
   "overrides": {
