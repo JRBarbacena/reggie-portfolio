@@ -13,7 +13,6 @@ bright-white glassmorphism and neumorphism with a restrained red identity accent
 | `/travel` | International and Local travel journals |
 | `/life` | Sport, coffee, rides, and published Life albums |
 | `/admin` | Authenticated content dashboard |
-| `/privacy` | Visitor-data, retention, and service disclosures |
 
 Unknown paths render the React 404 view. `/offline.html` remains a physical PWA
 fallback document. Legacy `.html` links redirect to the matching React route;
@@ -68,8 +67,7 @@ npm run verify
 npm audit --audit-level=high
 ```
 
-- `verify` runs lint, the configured JavaScript type analysis, unit tests, and
-  the production build.
+- `verify` runs lint, JavaScript type checks, unit tests, and the production build.
 - Manual release review covers browser interaction, motion, responsive layout,
   accessibility, PWA/offline behavior, Admin, and album states.
 
@@ -83,18 +81,6 @@ media sources.
 Provider setup, environment variables, preview acceptance, production promotion,
 and rollback are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-Future engineering work starts with [AGENTS.md](AGENTS.md). The source-backed
-system map is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the current
-discovery baseline is in
-[docs/DISCOVERY_REPORT.md](docs/DISCOVERY_REPORT.md). Acceptance criteria and
-priorities are maintained in
-[docs/QUALITY_STANDARDS.md](docs/QUALITY_STANDARDS.md) and
-[docs/ROADMAP.md](docs/ROADMAP.md). AI-assisted maintenance must follow the
-recurring workflow in
-[docs/CONTINUOUS_IMPROVEMENT.md](docs/CONTINUOUS_IMPROVEMENT.md); the extended
-operating contract remains in
-[docs/AI_CONTINUOUS_IMPROVEMENT.md](docs/AI_CONTINUOUS_IMPROVEMENT.md).
-
 ## Editing rules
 
 - Public content and composition live under `react-app/src`.
@@ -107,3 +93,17 @@ operating contract remains in
 <!-- To run the system do this portfolio locally -->
 <!-- run:  cd C:\Users\Andrew\Desktop\reggie-portfolio -->
 <!-- npm run dev:react -->
+
+## Restoration baseline
+
+The site is based on `231cd54`, with the later Tech experience banners and
+side-by-side album title/description retained. The daily and weekly Codex
+automations and their dedicated setup have been removed. GitHub Actions and
+Dependabot remain enabled; project-owned Playwright browser tests and Chromium
+installation jobs have been removed. Browser review is manual when needed.
+
+Restoring source does not roll back an existing hosted database or its migrations.
+Verify hosted compatibility separately before using contact, chat, or admin writes.
+
+Previously reviewed dependency security updates and GitHub workflow updates are
+retained rather than restoring the historical vulnerable dependency set.
